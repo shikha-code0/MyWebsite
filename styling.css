@@ -1,0 +1,304 @@
+
+:root {
+
+   
+
+    --primary-color: #2563eb;
+    --secondary-color: #1e293b;
+    --background-color: #f4f7fc;
+    --card-color: #ffffff;
+    --text-color: #333333;
+    --border-color: #dcdcdc;
+
+    
+
+    --font-family: Arial, Helvetica, sans-serif;
+
+    --heading-size: 28px;
+    --sub-heading-size: 20px;
+    --text-size: 16px;
+
+    /* Spacing */
+
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 30px;
+
+    /* Border */
+
+    --border-radius: 10px;
+
+    /* Shadow */
+
+    --shadow:
+        0px 3px 10px rgba(0,0,0,0.08);
+
+}
+
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:var(--font-family);
+    background:var(--background-color);
+    color:var(--text-color);
+
+}
+
+
+/* ==========================
+   HOLY GRAIL GRID LAYOUT
+========================== */
+
+.dashboard{
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:
+        250px
+        1fr;
+
+    grid-template-rows:
+        70px
+        1fr
+        60px;
+
+    grid-template-areas:
+
+        "header header"
+        "sidebar main"
+        "footer footer";
+
+}
+
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+
+    grid-area:header;
+
+    background:var(--primary-color);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 var(--spacing-medium);
+
+}
+
+.header-nav{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.header-nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+
+    grid-area:sidebar;
+
+    background:var(--secondary-color);
+
+    color:white;
+
+    padding:var(--spacing-medium);
+
+}
+
+.sidebar h2{
+
+    margin-bottom:20px;
+
+}
+
+.sidebar-nav{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.sidebar-nav a{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:10px;
+
+    border-radius:6px;
+
+}
+
+.sidebar-nav a:hover{
+
+    background:rgba(255,255,255,0.15);
+
+}
+
+
+/* ==========================
+   MAIN CONTENT
+========================== */
+
+.main-content{
+
+    grid-area:main;
+
+    padding:var(--spacing-medium);
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+
+/* ==========================
+   CARDS
+========================== */
+
+.card{
+
+    background:var(--card-color);
+
+    padding:20px;
+
+    border-radius:var(--border-radius);
+
+    box-shadow:var(--shadow);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:10px;
+
+}
+
+.large-card{
+
+    grid-column:span 2;
+
+    min-height:220px;
+
+}
+
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+
+    grid-area:footer;
+
+    background:var(--primary-color);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media screen and (max-width:768px){
+
+    .dashboard{
+
+        grid-template-columns:1fr;
+
+        grid-template-rows:
+
+            70px
+            auto
+            1fr
+            60px;
+
+        grid-template-areas:
+
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+
+    }
+
+    .sidebar-nav{
+
+        flex-direction:row;
+
+        flex-wrap:wrap;
+
+    }
+
+    .header{
+
+        flex-direction:column;
+
+        justify-content:center;
+
+        gap:10px;
+
+        height:auto;
+
+        padding:15px;
+
+    }
+
+    .large-card{
+
+        grid-column:span 1;
+
+    }
+
+}
